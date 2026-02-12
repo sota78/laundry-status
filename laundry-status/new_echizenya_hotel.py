@@ -29,6 +29,7 @@ app = Flask(__name__)
 # ===== Ambient 設定 =====
 
 # Ambient のチャネルID（どの計測データを読むかの識別子）
+DEFAULT_CHANNEL_ID = 99024
 CHANNEL_ID = int(os.getenv("AMBIENT_CHANNEL_ID", str(DEFAULT_CHANNEL_ID)))
 
 # Ambient の Read Key（読み取り権限のキー）
