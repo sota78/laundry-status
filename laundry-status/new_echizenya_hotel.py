@@ -16,7 +16,7 @@ Web 画面で「使用中 / 使用可」を表示するサンプル。
 
 # Flask: Python だけで簡単に Web サーバ + API を作るためのフレームワーク
 from flask import Flask, jsonify, render_template_string
-
+import os
 # requests: HTTP 通信（Ambient API にアクセスする）
 import requests
 
@@ -29,10 +29,12 @@ app = Flask(__name__)
 # ===== Ambient 設定 =====
 
 # Ambient のチャネルID（どの計測データを読むかの識別子）
-CHANNEL_ID = 95641
+CHANNEL_ID = int(os.getenv("AMBIENT_CHANNEL_ID", str(DEFAULT_CHANNEL_ID)))
 
 # Ambient の Read Key（読み取り権限のキー）
-READ_KEY = "451c5d2041675d26"
+READ_KEY = os.getenv("AMBIENT_READ_KEY", "")
+
+AMBIENT_BASE_URL = os.getenv("AMBIENT_BASE_URL", "http://ambidata.io")
 
 # Ambient のデータ取得 API エンドポイント
 # 例: http://ambidata.io/api/v2/channels/<CHANNEL_ID>/data
